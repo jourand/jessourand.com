@@ -161,3 +161,26 @@ ul{
   border-left-style:dashed;
   box-shadow:none;
 }
+
+/* Projects page: keep the list inside the box.
+   On wide screens the list column is exactly as tall as the photo,
+   and the list scrolls inside it. On phones the box just grows. */
+.projects-row .content{
+  max-height:none;
+}
+@media only screen and (min-width: 992px) {
+  .projects-row{
+    display:flex;
+  }
+  .projects-row::before,
+  .projects-row::after{
+    display:none;
+  }
+  .projects-row .mainphoto{
+    order:2;
+  }
+  .projects-row .content{
+    contain:size;
+    overflow-y:auto;
+  }
+}
