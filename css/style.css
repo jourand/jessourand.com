@@ -184,3 +184,27 @@ ul{
     overflow-y:auto;
   }
 }
+
+/* Site versions: a small snapshot of each big visual change, inside the jessourand.com card */
+.versions{
+  border-top:1px solid #e3e3e3;
+  padding-top:10px;
+  margin-bottom:10px;
+}
+.version-row{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+.version-thumb img{
+  display:block;
+  width:64px;
+  height:64px;
+  border:1px solid #d6d6d6;
+}
+.version-row p{
+  margin-bottom:2px;
+}
+.version-name{
+  font-weight:bold;
+}
