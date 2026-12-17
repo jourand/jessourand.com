@@ -184,3 +184,22 @@ ul{
     overflow-y:auto;
   }
 }
+
+/* Site versions: a small snapshot of how the site looked at each big change */
+.section-title{
+  font-family: 'Titillium Web', sans-serif;
+  font-size:26px;
+  margin-top:28px;
+  margin-bottom:2px;
+}
+.section-intro{
+  font-family: 'Cabin', sans-serif;
+  color:#6b6b6b;
+  margin-bottom:12px;
+}
+.version-shot img{
+  display:block;
+  width:100%;
+  border:1px solid #d6d6d6;
+  margin-bottom:10px;
+}
