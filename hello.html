@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css?family=Pacifico|Titillium+Web:400,700|Cabin" rel="stylesheet" type="text/css">
+    <link rel="shortcut icon" type="image/x-icon" href="images/pineapple.ico">
+    <title>jessourand | hello world</title>
+    <style>
+      * { box-sizing: border-box; }
+
+      html, body { height: 100%; margin: 0; }
+
+      body {
+        --bg: #e3ece6;
+        --ink: #231f20;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: 'Cabin', sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        padding: 24px;
+        text-align: center;
+        transition: background-color 0.6s ease, color 0.6s ease;
+      }
+
+      h1 {
+        font-family: 'Pacifico', cursive;
+        font-weight: normal;
+        font-size: 22px;
+        margin: 0;
+        opacity: 0.8;
+      }
+
+      #hello {
+        font-family: 'Titillium Web', sans-serif;
+        font-weight: 700;
+        font-size: clamp(28px, 7vw, 56px);
+        letter-spacing: 0.02em;
+        color: var(--bg);
+        background-color: var(--ink);
+        border: none;
+        border-radius: 999px;
+        padding: 0.45em 1.3em;
+        cursor: pointer;
+        box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25), 0 18px 40px rgba(0, 0, 0, 0.25);
+        transition: transform 0.12s ease, box-shadow 0.12s ease,
+                    background-color 0.6s ease, color 0.6s ease;
+      }
+      #hello:hover { transform: translateY(-3px) scale(1.03); }
+      #hello:active {
+        transform: translateY(6px);
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 0 6px 14px rgba(0, 0, 0, 0.2);
+      }
+      #hello:focus-visible { outline: 4px dashed var(--ink); outline-offset: 8px; }
+
+      #hello.pop { animation: pop 0.35s ease; }
+      @keyframes pop {
+        0%   { transform: scale(1); }
+        40%  { transform: scale(1.12) rotate(-2deg); }
+        100% { transform: scale(1); }
+      }
+
+      #status { font-size: 18px; min-height: 1.5em; margin: 0; }
+      #status strong { font-family: 'Titillium Web', sans-serif; }
+      #count { font-size: 14px; opacity: 0.7; margin: 0; }
+
+      .back {
+        position: fixed;
+        top: 16px;
+        left: 20px;
+        font-family: 'Titillium Web', sans-serif;
+        color: var(--ink);
+        text-decoration: none;
+        opacity: 0.75;
+      }
+      .back:hover { opacity: 1; text-decoration: underline; }
+
+      @media (prefers-reduced-motion: reduce) {
+        body, #hello { transition: none; }
+        #hello.pop { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="back" href="projects.html">&larr; Back to projects</a>
+
+    <h1>My first program</h1>
+    <button id="hello" type="button">Hello World</button>
+    <p id="status" aria-live="polite">Go on, click it.</p>
+    <p id="count"></p>
+
+    <script>
+      // A handful of colors to cycle through. Each one has a name to show the visitor.
+      var colors = [
+        { name: 'Tomato',        hex: '#ff6347' },
+        { name: 'Sunflower',     hex: '#ffc93c' },
+        { name: 'Mint',          hex: '#98e2c6' },
+        { name: 'Sky',           hex: '#7ec8e3' },
+        { name: 'Lavender',      hex: '#c3aed6' },
+        { name: 'Bubblegum',     hex: '#ff8fab' },
+        { name: 'Tangerine',     hex: '#ff9f1c' },
+        { name: 'Lime',          hex: '#b5e550' },
+        { name: 'Ocean',         hex: '#1f6f8b' },
+        { name: 'Grape',         hex: '#5b2a86' },
+        { name: 'Forest',        hex: '#2d6a4f' },
+        { name: 'Midnight',      hex: '#1b1b3a' },
+        { name: 'Pineapple',     hex: '#f9d923' },
+        { name: 'Original sage', hex: '#e3ece6' }
+      ];
+
+      var button = document.getElementById('hello');
+      var message = document.getElementById('status');
+      var count = document.getElementById('count');
+      var current = colors.length - 1; // start on the site's own sage green
+      var clicks = 0;
+
+      // Pick dark or light text so it stays readable on any background.
+      function inkFor(hex) {
+        var r = parseInt(hex.substr(1, 2), 16);
+        var g = parseInt(hex.substr(3, 2), 16);
+        var b = parseInt(hex.substr(5, 2), 16);
+        var brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        return brightness > 140 ? '#231f20' : '#fdfbf7';
+      }
+
+      button.addEventListener('click', function () {
+        // Choose a random color that isn't the one we're already showing.
+        var next;
+        do {
+          next = Math.floor(Math.random() * colors.length);
+        } while (next === current);
+        current = next;
+
+        var color = colors[current];
+        document.body.style.setProperty('--bg', color.hex);
+        document.body.style.setProperty('--ink', inkFor(color.hex));
+
+        clicks++;
+        message.innerHTML = 'Hello from <strong>' + color.name + '</strong> (' + color.hex + ')';
+        count.textContent = clicks === 1 ? '1 click' : clicks + ' clicks';
+
+        // Restart the little "pop" animation on every click.
+        button.classList.remove('pop');
+        void button.offsetWidth;
+        button.classList.add('pop');
+      });
+    </script>
+  </body>
+</html>
