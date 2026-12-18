@@ -208,3 +208,24 @@ ul{
 .version-name{
   font-weight:bold;
 }
+
+/* Sneak peek: a small picture on a project card. To give a card one,
+   add the class has-peek to the card and put a .project-peek link first inside it. */
+.has-peek{
+  display:flow-root;
+}
+.project-peek{
+  float:right;
+  margin:4px 0 8px 14px;
+}
+.project-peek img{
+  display:block;
+  width:96px;
+  height:96px;
+  border-radius:6px;
+  box-shadow:0px 1px 4px rgba(35,31,32,0.25);
+  transition:transform 0.15s ease;
+}
+.project-peek:hover img{
+  transform:scale(1.05) rotate(-2deg);
+}
